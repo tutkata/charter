@@ -1,0 +1,1438 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Charter Finance</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  /* Layout: a framed charter sheet. One hairline frame with registration marks holds the
+     page; each section is an Article under a ruled line, with its clause label in a left
+     margin column and the text beside it. */
+  :root {
+    --ground: #0f1216;
+    --sheet: #151920;
+    --raise: #1b2029;
+    --rule: #2a313c;
+    --rule-strong: #3d4653;
+    --ink: #eef1f4;
+    --ink-2: #aab2bd;
+    --ink-3: #7c8692;
+    --seal: #f0b54a;
+    --on-seal: #191307;
+    --button: #e9edf2;
+    --on-button: #0f1216;
+    --good: #58c98f;
+    --bad: #f07a72;
+    --s-careful: #5b8cff;
+    --s-active: #9be7c4;
+    --s-chaser: #e0559a;
+    --s-you: #f0b54a;
+    --display: "Chakra Petch", "Eurostile", "Segoe UI", sans-serif;
+    --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --ground: #eceff2;
+      --sheet: #ffffff;
+      --raise: #f3f5f7;
+      --rule: #d5dbe2;
+      --rule-strong: #b4bdc8;
+      --ink: #11151a;
+      --ink-2: #47505b;
+      --ink-3: #69727e;
+      --seal: #8a5a00;
+      --on-seal: #ffffff;
+      --button: #11151a;
+      --on-button: #ffffff;
+      --good: #17794d;
+      --bad: #b93a32;
+      --s-careful: #2f55d4;
+      --s-active: #17a886;
+      --s-chaser: #9c1458;
+      --s-you: #b98300;
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --ground: #eceff2;
+    --sheet: #ffffff;
+    --raise: #f3f5f7;
+    --rule: #d5dbe2;
+    --rule-strong: #b4bdc8;
+    --ink: #11151a;
+    --ink-2: #47505b;
+    --ink-3: #69727e;
+    --seal: #8a5a00;
+    --on-seal: #ffffff;
+    --button: #11151a;
+    --on-button: #ffffff;
+    --good: #17794d;
+    --bad: #b93a32;
+    --s-careful: #2f55d4;
+    --s-active: #17a886;
+    --s-chaser: #9c1458;
+    --s-you: #b98300;
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    background: var(--ground);
+    color: var(--ink);
+    font: 400 16px/1.6 var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding-block: 20px 48px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .frame { position: relative; border: 1px solid var(--rule); background: var(--ground); }
+  .mark { position: absolute; width: 11px; height: 11px; border: 0 solid var(--seal); pointer-events: none; }
+  .mark.tl { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+  .mark.tr { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+  .mark.bl { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+  .mark.br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+  h1, h2, h3 { font-family: var(--display); font-weight: 500; text-transform: uppercase; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(2.1rem, 5.2vw, 3.9rem); line-height: 1.02; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.08; letter-spacing: -0.015em; }
+  h3 { font-size: 1.05rem; line-height: 1.25; letter-spacing: 0; }
+  p { margin: 0; color: var(--ink-2); max-width: 66ch; }
+  p strong, li strong { color: var(--ink); font-weight: 600; }
+  a { color: inherit; }
+  code { font: 500 0.86em var(--mono); color: var(--ink); background: var(--raise); padding: 0.08em 0.36em; border-radius: 2px; overflow-wrap: anywhere; }
+  .label { font: 500 0.72rem/1.3 var(--mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-3); }
+  .label.seal { color: var(--seal); }
+  :focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+
+  /* Navigation */
+  .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding: 14px 24px; border-bottom: 1px solid var(--rule); }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font: 600 1.02rem var(--display); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
+  .brand svg { width: 22px; height: 22px; color: var(--seal); }
+  .brand span { color: var(--ink-3); font-weight: 400; }
+  .nav nav { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-left: auto; }
+  .nav nav a { font: 500 0.72rem var(--mono); letter-spacing: 0.09em; text-transform: uppercase; text-decoration: none; color: var(--ink-2); padding: 6px 0; }
+  .nav nav a:hover { color: var(--ink); }
+  .chip { font: 500 0.68rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--seal); border: 1px solid var(--rule-strong); padding: 5px 9px; white-space: nowrap; }
+
+  /* Buttons */
+  .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 500 0.76rem var(--mono); letter-spacing: 0.09em; text-transform: uppercase; text-decoration: none; padding: 13px 20px; border: 1px solid var(--button); background: var(--button); color: var(--on-button); border-radius: 2px; cursor: pointer; }
+  .button:hover { filter: brightness(0.92); }
+  .button.quiet { background: transparent; color: var(--ink); border-color: var(--rule-strong); }
+  .button.quiet:hover { border-color: var(--ink-2); filter: none; }
+  .button.small { padding: 9px 13px; font-size: 0.7rem; }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 40px; padding: 56px 24px 48px; align-items: start; }
+  .hero-copy { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+  .hero-copy p { font-size: 1.08rem; max-width: 54ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  .hero h1 em { font-style: normal; color: var(--seal); }
+
+  /* The directive: the hero's working example */
+  .directive { min-width: 0; background: var(--sheet); border: 1px solid var(--rule-strong); font: 400 0.8rem/1.5 var(--mono); }
+  .directive-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 11px 16px; border-bottom: 1px solid var(--rule); }
+  .cases { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--rule); }
+  .cases button { font: 500 0.68rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; background: transparent; color: var(--ink-2); border: 1px solid var(--rule-strong); padding: 6px 9px; border-radius: 2px; cursor: pointer; }
+  .cases button[aria-pressed="true"] { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+  .fields { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 16px; margin: 0; padding: 14px 16px; border-bottom: 1px solid var(--rule); }
+  .fields dt { color: var(--ink-3); }
+  .fields dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+  .fields dd.changed { color: var(--bad); }
+  .checks { list-style: none; margin: 0; padding: 12px 16px; display: grid; gap: 3px; border-bottom: 1px solid var(--rule); }
+  .checks li { display: grid; grid-template-columns: 1.4em minmax(0, 1fr); color: var(--ink-2); }
+  .checks li::before { content: "\2713"; color: var(--good); }
+  .checks li.fail { color: var(--ink); }
+  .checks li.fail::before { content: "\2715"; color: var(--bad); }
+  .checks li.skipped { color: var(--ink-3); }
+  .checks li.skipped::before { content: "\00B7"; color: var(--ink-3); }
+  .verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 14px 16px; }
+  .stamp { font: 600 0.9rem var(--display); letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 11px; border: 2px solid var(--good); color: var(--good); transform: rotate(-2deg); }
+  .stamp.bad { border-color: var(--bad); color: var(--bad); }
+  .verdict p { font: 400 0.8rem/1.5 var(--mono); color: var(--ink-2); flex: 1 1 220px; min-width: 0; }
+  .directive-note { padding: 0 16px 14px; font: 400 0.7rem/1.5 var(--mono); color: var(--ink-3); }
+
+  /* Facts */
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
+  .fact { padding: 22px 24px; border-left: 1px solid var(--rule); min-width: 0; }
+  .fact:first-child { border-left: 0; }
+  .fact b { display: block; font: 500 2rem/1 var(--display); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+  .fact span { font-size: 0.9rem; color: var(--ink-2); display: block; }
+
+  /* Articles */
+  .article { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 24px 40px; padding: 56px 24px; border-top: 1px solid var(--rule); }
+  .margin { display: flex; flex-direction: column; gap: 4px; align-self: start; }
+  .margin .label:last-child { color: var(--ink-2); }
+  .content { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+  .lead { font-size: 1.1rem; }
+  .stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--rule); }
+  .trio > div { padding: 22px; border-left: 1px solid var(--rule); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .trio > div:first-child { border-left: 0; }
+  .trio p { font-size: 0.95rem; }
+
+  /* Steps: the life of a directive is a real sequence */
+  .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: 0; border-top: 1px solid var(--rule); }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 12px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+  .steps li::before { content: "0" counter(step); font: 500 0.8rem var(--mono); color: var(--seal); padding-top: 3px; }
+  .steps li > div { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .steps p { font-size: 0.97rem; }
+
+  .diagram { overflow-x: auto; border: 1px solid var(--rule); background: var(--sheet); }
+  .diagram svg { display: block; width: 100%; min-width: 760px; height: auto; }
+  .diagram text { font-family: var(--body); font-size: 12.5px; fill: var(--ink-2); }
+  .diagram .t { font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.09em; fill: var(--seal); }
+  .diagram .a { font-family: var(--mono); font-size: 10.5px; fill: var(--ink-3); }
+  .diagram .box { fill: var(--raise); stroke: var(--rule-strong); }
+  .diagram .inner { fill: var(--sheet); stroke: var(--rule); }
+  .diagram .wire { fill: none; stroke: var(--ink-3); stroke-width: 1.2; }
+  .diagram .head { fill: var(--ink-3); }
+
+  .formula { border: 1px solid var(--rule); background: var(--sheet); display: grid; }
+  .formula > div { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 12px; padding: 12px 16px; border-top: 1px solid var(--rule); font-size: 0.94rem; color: var(--ink-2); }
+  .formula > div:first-child { border-top: 0; }
+  .formula span:first-child { font: 500 0.82rem/1.7 var(--mono); color: var(--seal); }
+  .parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+  .parts > div { padding: 16px 18px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .parts p { font-size: 0.92rem; }
+  .parts .label { color: var(--ink); }
+
+  /* The hook: its permission bits drawn as a pinout, then one gate for each point in a pool's life */
+  .diagram .box.key { stroke: var(--seal); }
+  .pinout { border: 1px solid var(--rule-strong); background: var(--sheet); min-width: 0; }
+  .pinout-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 11px 16px; border-bottom: 1px solid var(--rule); }
+  .pins { list-style: none; margin: 0; padding: 16px 12px 14px; display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); }
+  .pins li { display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 0; font: 500 0.66rem/1 var(--mono); color: var(--ink-3); }
+  .pins i { font-style: normal; font-variant-numeric: tabular-nums; }
+  .pins b { display: grid; place-items: center; width: min(26px, 78%); aspect-ratio: 1; border: 1px solid var(--rule-strong); font: 500 0.8rem/1 var(--mono); color: var(--ink-3); }
+  .pins span { writing-mode: vertical-rl; letter-spacing: 0.02em; white-space: nowrap; }
+  .pins li.on { color: var(--ink); }
+  .pins li.on b { background: var(--seal); border-color: var(--seal); color: var(--on-seal); }
+  .pinout p { padding: 12px 16px 14px; border-top: 1px solid var(--rule); font-size: 0.92rem; max-width: none; }
+
+  .gates { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--rule); }
+  .gates li { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 10px 28px; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+  .gate-when { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; min-width: 0; }
+  .gate-when .label::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border: 1px solid var(--rule-strong); }
+  .gates li.on .gate-when .label::before { background: var(--seal); border-color: var(--seal); }
+  .gate-when code { font-size: 0.84rem; }
+  .gate-what { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+  .gate-what p { font-size: 0.97rem; }
+  .gate-what .proof { font: 400 0.76rem/1.6 var(--mono); color: var(--ink-3); max-width: none; }
+  .proof code { font-size: 1em; font-weight: 400; color: var(--ink-2); }
+  .state.off { color: var(--ink); }
+
+  .code { margin: 0; border: 1px solid var(--rule); background: var(--sheet); min-width: 0; }
+  .code figcaption { padding: 11px 16px; border-bottom: 1px solid var(--rule); }
+  .code pre { margin: 0; padding: 14px 16px; overflow-x: auto; font: 400 0.8rem/1.65 var(--mono); color: var(--ink); tab-size: 4; }
+  .code pre code { font: inherit; background: none; padding: 0; border-radius: 0; overflow-wrap: normal; }
+  .code .c { color: var(--ink-3); }
+
+  /* Rules */
+  .tags { display: flex; align-items: baseline; gap: 8px; flex: none; }
+  .where { font: 500 0.66rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+  .rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+  .rules li { padding: 20px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .rules p { font-size: 0.94rem; }
+  .rule-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .state { font: 500 0.66rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 7px; border: 1px solid var(--rule-strong); color: var(--good); white-space: nowrap; }
+  .state.planned { color: var(--seal); }
+
+  /* Tables */
+  .scroll { overflow-x: auto; border: 1px solid var(--rule); background: var(--sheet); }
+  table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  tr:last-child > td { border-bottom: 0; }
+  thead th { font: 500 0.68rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; }
+  tbody th { font-weight: 600; color: var(--ink); }
+  td { color: var(--ink-2); }
+  .compare { min-width: 640px; }
+  .compare td:last-child { color: var(--ink); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* Simulation */
+  .sim { border: 1px solid var(--rule-strong); background: var(--sheet); min-width: 0; }
+  .sim-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--rule); }
+  .sim-controls fieldset { border: 0; border-left: 1px solid var(--rule); margin: 0; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .sim-controls fieldset:first-child { border-left: 0; }
+  .sim-controls legend { float: left; width: 100%; padding: 0; margin-bottom: 2px; font: 500 0.7rem var(--mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--seal); }
+  .control { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: baseline; clear: both; }
+  .control label { font-size: 0.86rem; color: var(--ink-2); }
+  .control output { font: 500 0.82rem var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .control input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--seal); margin: 2px 0 0; }
+  .sim-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 18px; border-bottom: 1px solid var(--rule); }
+  .sim-bar input[type="range"] { flex: 1 1 180px; min-width: 0; accent-color: var(--seal); }
+  .sim-bar .label { min-width: 13ch; }
+  .headline { padding: 16px 18px 0; font-size: 1.02rem; color: var(--ink); max-width: none; }
+  .picker { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 18px 4px; }
+  .picker button { display: inline-flex; align-items: center; gap: 8px; font: 500 0.78rem var(--body); background: transparent; color: var(--ink-2); border: 1px solid var(--rule-strong); padding: 6px 11px; border-radius: 2px; cursor: pointer; }
+  .picker button[aria-pressed="true"] { color: var(--ink); border-color: var(--ink-2); background: var(--raise); }
+  .swatch { width: 10px; height: 10px; border-radius: 50%; flex: none; display: inline-block; }
+  .charts { position: relative; padding: 4px 18px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .chart-title { font: 500 0.7rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-top: 10px; }
+  .chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+  .chart text { font-family: var(--mono); font-size: 10.5px; fill: var(--ink-3); }
+  .chart .name { font-family: var(--body); font-size: 12px; fill: var(--ink); }
+  .chart .grid { stroke: var(--rule); stroke-width: 1; }
+  .chart .zero { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 4; }
+  .chart .price { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+  .chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .chart .ring { stroke: var(--sheet); stroke-width: 2; }
+  .chart .cross { stroke: var(--ink-3); stroke-width: 1; }
+  .tip { position: absolute; z-index: 2; pointer-events: none; background: var(--raise); border: 1px solid var(--rule-strong); padding: 9px 11px; font: 400 0.78rem/1.5 var(--body); color: var(--ink-2); min-width: 170px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22); }
+  .tip b { display: block; font: 500 0.7rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink); margin-bottom: 4px; }
+  .tip div { display: flex; align-items: center; gap: 7px; }
+  .tip div span:last-child { margin-left: auto; padding-left: 12px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .board { border-top: 1px solid var(--rule); overflow-x: auto; }
+  .board table { min-width: 940px; }
+  .board td, .board th { padding: 10px 14px; }
+  .who { display: flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .how { display: block; padding-left: 19px; font-size: 0.8rem; color: var(--ink-3); white-space: nowrap; }
+  .nowrap { white-space: nowrap; }
+  .pill { display: inline-block; font: 500 0.66rem var(--mono); letter-spacing: 0.07em; text-transform: uppercase; padding: 3px 7px; border: 1px solid currentColor; color: var(--good); white-space: nowrap; }
+  .pill.bad { color: var(--bad); }
+  .log { border-top: 1px solid var(--rule); padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .log ol { list-style: none; margin: 0; padding: 0; max-height: 190px; overflow-y: auto; display: grid; gap: 5px; font-size: 0.88rem; color: var(--ink-2); }
+  .log li { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: 8px; }
+  .log li span:first-child { font: 500 0.72rem/1.9 var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; }
+  .fine { font-size: 0.86rem; color: var(--ink-3); max-width: 78ch; }
+  .fine strong { color: var(--ink-2); }
+
+  /* Roadmap: a dated ledger of what is built, then the plan in order. A filled square
+     marks a thing that exists, an open one a thing that does not yet. */
+  .road-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+  .road-head h3 { font-size: 1.2rem; }
+  .when { color: var(--ink); white-space: nowrap; }
+  .when::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 9px; border: 1px solid var(--rule-strong); }
+  .ledger { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--rule); }
+  .ledger > li { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; grid-template-areas: "when entry tags"; gap: 8px 24px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+  .ledger .when { grid-area: when; }
+  .ledger .when::before { background: var(--good); border-color: var(--good); }
+  .ledger .entry { grid-area: entry; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .ledger .entry p { font-size: 0.95rem; }
+  .ledger .tags { grid-area: tags; }
+  .timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--rule); }
+  .timeline > li { padding: 20px; border-left: 1px solid var(--rule); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .timeline > li:first-child { border-left: 0; }
+  .timeline ul { margin: 0; padding-left: 1.05em; color: var(--ink-2); font-size: 0.92rem; display: grid; gap: 8px; }
+
+  /* Growth */
+  .ladder { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; align-items: end; height: 150px; padding: 0 2px; }
+  .ladder div { background: var(--raise); border: 1px solid var(--rule-strong); border-bottom: 2px solid var(--seal); display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 6px; font: 500 0.72rem var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; min-width: 0; }
+  .ladder-axis { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; padding: 6px 2px 0; }
+  .ladder-axis span { text-align: center; font: 500 0.66rem var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.05em; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
+
+  /* Status */
+  .status { border: 1px solid var(--rule-strong); background: var(--sheet); padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  .status ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; color: var(--ink-2); font-size: 0.96rem; max-width: 80ch; }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 18px 24px; border-top: 1px solid var(--rule); }
+
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: minmax(0, 1fr); padding-top: 40px; }
+    .article { grid-template-columns: minmax(0, 1fr); padding-block: 44px; }
+    .margin { flex-direction: row; gap: 12px; }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .fact:nth-child(3) { border-left: 0; }
+    .fact:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+    .timeline { grid-template-columns: minmax(0, 1fr); }
+    .timeline > li { border-left: 0; border-top: 1px solid var(--rule); }
+    .timeline > li:first-child { border-top: 0; }
+    .sim-controls { grid-template-columns: minmax(0, 1fr); }
+    .sim-controls fieldset { border-left: 0; border-top: 1px solid var(--rule); }
+    .sim-controls fieldset:first-child { border-top: 0; }
+  }
+  @media (max-width: 640px) {
+    .nav, .hero, .article, footer { padding-left: 16px; padding-right: 16px; }
+    .nav nav { margin-left: 0; width: 100%; order: 3; }
+    .trio, .parts, .rules, .pair, .gates li { grid-template-columns: minmax(0, 1fr); }
+    .pins { padding-left: 6px; padding-right: 6px; }
+    .trio > div { border-left: 0; border-top: 1px solid var(--rule); }
+    .trio > div:first-child { border-top: 0; }
+    .ledger > li { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "when tags" "entry entry"; }
+    .fact { padding: 18px 16px; }
+    .fact b { font-size: 1.6rem; }
+    .ladder { gap: 3px; height: 120px; }
+    .ladder-axis { gap: 3px; }
+    .ladder div { font-size: 0.6rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .stamp { transition: transform 0.18s ease-out; }
+  }
+</style>
+
+<div class="page" id="top">
+  <div class="frame">
+    <span class="mark tl"></span><span class="mark tr"></span><span class="mark bl"></span><span class="mark br"></span>
+
+    <header class="nav">
+      <a class="brand" href="#top" data-jump="top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 12.4l3.1 3.1 5.9-7.2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        Charter <span>Finance</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#idea" data-jump="idea">Idea</a>
+        <a href="#hook" data-jump="hook">The hook</a>
+        <a href="#how" data-jump="how">How it works</a>
+        <a href="#rules" data-jump="rules">Rules</a>
+        <a href="#benefits" data-jump="benefits">Benefits</a>
+        <a href="#simulation" data-jump="simulation">Simulation</a>
+        <a href="#growth" data-jump="growth">Growth</a>
+        <a href="#roadmap" data-jump="roadmap">Roadmap</a>
+      </nav>
+      <span class="chip">Hookathon submission &middot; unaudited</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="label seal">A Uniswap v4 hook for curated liquidity</span>
+        <h1>Curators steer the liquidity. <em>They never hold the money.</em></h1>
+        <p>Charter Finance is a Uniswap v4 hook and the one vault it lets in. The hook admits liquidity from that vault alone, fixes each pool's terms when the pool is created, and sets the fee on every swap. Inside the vault a curator manages pooled liquidity by signed instruction. A public rulebook, the charter, bounds every move, depositors can leave at any time, and each epoch the vault scores the curator against simply holding the same tokens.</p>
+        <div class="hero-actions">
+          <a class="button" href="#hook" data-jump="hook">What the hook does</a>
+          <a class="button quiet" href="#simulation" data-jump="simulation">Run the simulation</a>
+        </div>
+      </div>
+
+      <div class="directive" aria-label="A directive checked against its charter">
+        <div class="directive-head">
+          <span class="label seal">Directive &rarr; CharterVault.execute</span>
+          <span class="label">Try one that breaks the charter</span>
+        </div>
+        <div class="cases" id="cases" role="group" aria-label="Which directive to submit"></div>
+        <dl class="fields" id="fields"></dl>
+        <ul class="checks" id="checks"></ul>
+        <div class="verdict">
+          <span class="stamp" id="stamp">Executed</span>
+          <p id="verdict"></p>
+        </div>
+        <p class="directive-note">An illustration with made-up values. The checks, their order and the error names are the contract's.</p>
+      </div>
+    </section>
+
+    <div class="facts">
+      <div class="fact"><b>3</b><span>hook callbacks the design rests on: how a pool is created, who may add liquidity, and what a swap pays. None on the way out.</span></div>
+      <div class="fact"><b>0</b><span>swaps in a rebalance. The vault re-places the same tokens, and the only payment out is a bounty the pool caps.</span></div>
+      <div class="fact"><b>&times;256</b><span>the most a record can raise a strategy's deposit cap: one doubling per epoch ahead of holding.</span></div>
+      <div class="fact"><b>279</b><span>tests pass against a real v4 PoolManager: unit, fuzz and invariant. Not an audit.</span></div>
+    </div>
+
+    <section class="article" id="idea">
+      <div class="margin"><span class="label seal">Article I</span><span class="label">The idea</span></div>
+      <div class="content">
+        <h2>Managed liquidity asks for too much trust</h2>
+        <div class="stack">
+          <p class="lead">A liquidity manager usually gets three things at once: custody of the deposits, freedom to trade them, and the job of reporting their own results. Depositors see a yield figure and a promise.</p>
+          <p>Charter separates the three. The curator keeps one power, which is choosing where the pooled liquidity sits. The vault keeps custody and checks every instruction against a rulebook fixed on-chain. The contract writes the track record itself, against the plainest benchmark there is: what the same tokens would be worth if nobody had touched them.</p>
+        </div>
+        <div class="trio">
+          <div>
+            <span class="label seal">The curator signs</span>
+            <h3>An instruction, not a transaction with your funds</h3>
+            <p>A directive names target price ranges and how much of the inventory goes to each. It is signed off-chain. The curator's key never has custody.</p>
+          </div>
+          <div>
+            <span class="label seal">The charter decides</span>
+            <h3>In bounds, or nothing happens</h3>
+            <p>Range width, distance from the reference price, rebalances per epoch, the executor's bounty, the drawdown limit. A directive outside any of them reverts.</p>
+          </div>
+          <div>
+            <span class="label seal">The record pays</span>
+            <h3>A fee only for beating holding</h3>
+            <p>Each epoch is marked at an oracle price against holding the starting inventory. The fee is a share of lasting gains above a high-water mark, paid in shares.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="article" id="hook">
+      <div class="margin"><span class="label seal">Article II</span><span class="label">The hook</span></div>
+      <div class="content">
+        <h2>Three callbacks hold the pool to the charter</h2>
+        <div class="stack">
+          <p class="lead">A vault can make promises about its own positions. It cannot make any about the pool they sit in: who else adds liquidity there, what a swap pays, or whether anything stands in the way of leaving.</p>
+          <p>Those belong to the pool, and in Uniswap v4 a hook decides them. So Charter is a hook first. The vault keeps the curator to the charter, and the hook keeps the pool to the vault. Take the hook away and the charter binds one liquidity provider in a pool that anyone else can use as they like.</p>
+        </div>
+
+        <div class="pinout">
+          <div class="pinout-head">
+            <span class="label seal">CharterHook &middot; the permission bits in its address</span>
+            <span class="label">10 1000 1000 0000 &middot; 0x2880</span>
+          </div>
+          <ol class="pins" aria-label="The fourteen hook permission bits, from bit 13 down to bit 0. Three are set: beforeInitialize, beforeAddLiquidity and beforeSwap.">
+            <li class="on"><i>13</i><b>1</b><span>beforeInitialize</span></li>
+            <li><i>12</i><b>0</b><span>afterInitialize</span></li>
+            <li class="on"><i>11</i><b>1</b><span>beforeAddLiquidity</span></li>
+            <li><i>10</i><b>0</b><span>afterAddLiquidity</span></li>
+            <li><i>9</i><b>0</b><span>beforeRemoveLiquidity</span></li>
+            <li><i>8</i><b>0</b><span>afterRemoveLiquidity</span></li>
+            <li class="on"><i>7</i><b>1</b><span>beforeSwap</span></li>
+            <li><i>6</i><b>0</b><span>afterSwap</span></li>
+            <li><i>5</i><b>0</b><span>beforeDonate</span></li>
+            <li><i>4</i><b>0</b><span>afterDonate</span></li>
+            <li><i>3</i><b>0</b><span>beforeSwapReturnDelta</span></li>
+            <li><i>2</i><b>0</b><span>afterSwapReturnDelta</span></li>
+            <li><i>1</i><b>0</b><span>afterAddLiquidityReturnDelta</span></li>
+            <li><i>0</i><b>0</b><span>afterRemoveLiquidityReturnDelta</span></li>
+          </ol>
+          <p>Uniswap v4 reads a hook's permissions from the low 14 bits of its address and calls only the callbacks those bits name. Three are set here. Eleven are not, the four return-delta bits among them. The hook's constructor reverts unless its address matches, so the deployment scripts mine one that does. All three callbacks are <code>view</code> functions: once a pool exists the hook changes no state, and it never holds funds.</p>
+        </div>
+
+        <div class="stack">
+          <h3>A pool's life, gate by gate</h3>
+          <ol class="gates">
+            <li class="on">
+              <div class="gate-when"><span class="label">A pool is created</span><code>beforeInitialize</code><span class="state">In use</span></div>
+              <div class="gate-what">
+                <h3>A pool is born with its terms and keeps them</h3>
+                <p>The callback reverts unless the hook itself is initializing, so the only way to make a Charter pool is the hook's <code>createPool</code>. That call records the pool's oracle, fee policy, capacity schedule, bounty limit and fee wait. The hook has no function that changes them afterwards.</p>
+                <p><strong>Without it,</strong> anyone could initialize a pool under the hook with no oracle and no policy behind it. With it, the hook is the register of every pool's terms, and the vault reads them from it at every deposit, directive and mark.</p>
+                <p class="proof">Tested by <code>test_initialize_outsideCreatePool_reverts</code></p>
+              </div>
+            </li>
+            <li class="on">
+              <div class="gate-when"><span class="label">Liquidity is added</span><code>beforeAddLiquidity</code><span class="state">In use</span></div>
+              <div class="gate-what">
+                <h3>Only the vault's liquidity gets in</h3>
+                <p>The callback reverts unless the caller is the vault. So every position in a Charter pool belongs to a strategy, sits inside a charter and has a record. Curators share one pool and compete for the same trades, which is what makes their records comparable.</p>
+                <p><strong>Without it,</strong> anyone could place liquidity beside the strategies under no charter at all, and take a share of the same swap fees. The pool would hold liquidity that no rule binds and no record measures.</p>
+                <p class="proof">Tested by <code>test_addLiquidity_byThirdParty_reverts</code></p>
+              </div>
+            </li>
+            <li class="on">
+              <div class="gate-when"><span class="label">A trader swaps</span><code>beforeSwap</code><span class="state">In use</span></div>
+              <div class="gate-what">
+                <h3>Every swap pays what the pool's policy says</h3>
+                <p>The hook reads the pool's price and the oracle's reference price, asks the pool's policy for the fee on this one swap, and returns it through v4's fee override. If the policy says halt, the swap reverts. Pools are created with the dynamic-fee flag for this reason.</p>
+                <p><strong>Without it,</strong> a pool would charge one fixed fee that knows nothing of the reference price, and it could never refuse a trade. With it, the fee is a rule of the pool that no curator can touch, and a policy can price a swap by its direction and by how far the pool has moved from the reference. The build ships a fixed 0.30% policy. A market-hours policy for tokenized stocks is designed and not yet built.</p>
+                <p class="proof">Tested by <code>test_swap_chargesPolicyFee</code> and <code>test_swap_whenPolicyHalts_reverts</code></p>
+              </div>
+            </li>
+            <li>
+              <div class="gate-when"><span class="label">Liquidity is removed</span><code>beforeRemoveLiquidity</code><code>afterRemoveLiquidity</code><span class="state off">Left off on purpose</span></div>
+              <div class="gate-what">
+                <h3>Nothing stands at the exit</h3>
+                <p>These two bits are zero, so the PoolManager never calls the hook when liquidity leaves. No policy, halt or failed oracle can reach a withdrawal through it. A pool that has stopped trading still lets every depositor out.</p>
+                <p>The bits are part of the hook's address, and the address is part of the pool's identity. A callback on removal cannot be added to an existing pool.</p>
+                <p class="proof">Tested by <code>test_withdraw_worksWhenPolicyHalts</code>, <code>test_withdraw_worksWhenOracleIsUnavailable</code> and <code>invariant_everyHolderCanExit</code></p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <figure class="code">
+          <figcaption class="label">src/CharterHook.sol &middot; the three callbacks in full, parameter lists shortened and lines re-wrapped</figcaption>
+<pre><code><span class="c">/// @dev Only pools created through `createPool` exist:
+///      the hook itself must be the initializer.</span>
+function beforeInitialize(address sender, &hellip;)
+    external view onlyPoolManager returns (bytes4)
+{
+    if (sender != address(this)) revert OnlyThroughCreatePool();
+    return IHooks.beforeInitialize.selector;
+}
+
+<span class="c">/// @dev The vault is the only liquidity provider a Charter pool admits.</span>
+function beforeAddLiquidity(address sender, &hellip;)
+    external view onlyPoolManager returns (bytes4)
+{
+    if (sender != vault) revert OnlyVault();
+    return IHooks.beforeAddLiquidity.selector;
+}
+
+<span class="c">/// @dev The swap fee comes from the pool's policy; a policy may also halt the swap.</span>
+function beforeSwap(
+    address, PoolKey calldata key, SwapParams calldata params, bytes calldata
+) external view onlyPoolManager returns (bytes4, BeforeSwapDelta, uint24) {
+    PoolId id = key.toId();
+    PoolConfig storage cfg = _configs[id];
+    (, int24 tick,,) = poolManager.getSlot0(id);
+    Reference memory ref = cfg.oracle.getReference(id);
+
+    (uint24 fee, bool halt) = cfg.policy.swapFee(key, params.zeroForOne, tick, ref);
+    if (halt) revert SwapHalted();
+    if (fee &gt; LPFeeLibrary.MAX_LP_FEE) fee = LPFeeLibrary.MAX_LP_FEE;
+
+    return (
+        IHooks.beforeSwap.selector,
+        BeforeSwapDeltaLibrary.ZERO_DELTA,
+        fee | LPFeeLibrary.OVERRIDE_FEE_FLAG
+    );
+}</code></pre>
+        </figure>
+
+        <div class="stack">
+          <h3>What else Uniswap v4 does for it</h3>
+          <div class="trio">
+            <div>
+              <span class="label seal">One unlock</span>
+              <h3>A rebalance is one settled call</h3>
+              <p>The vault removes every position and places the new ones inside a single PoolManager unlock, and v4 reverts the whole call unless every balance is settled. In there the vault calls <code>modifyLiquidity</code> and never <code>swap</code>.</p>
+            </div>
+            <div>
+              <span class="label seal">Position salts</span>
+              <h3>Many strategies in one pool</h3>
+              <p>Each strategy's positions carry its id as their salt, so the PoolManager keeps their liquidity and their fees apart inside a pool they share.</p>
+            </div>
+            <div>
+              <span class="label seal">ERC-6909 claims</span>
+              <h3>Idle tokens stay put</h3>
+              <p>Whatever fits no range waits in the PoolManager as claims the vault owns. The only token a rebalance sends out is the executor's bounty.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="article" id="how">
+      <div class="margin"><span class="label seal">Article III</span><span class="label">How it works</span></div>
+      <div class="content">
+        <h2>A hook, a vault, and a signature</h2>
+        <p class="lead">Charter is built on Uniswap v4. A hook admits liquidity to its pools only from the vault. The vault holds every token and every position. Curators and depositors meet only through it.</p>
+
+        <div class="diagram" role="img" aria-label="Diagram: the curator signs a directive, anyone submits it to the vault, the vault checks it against the charter and re-places liquidity in the Uniswap v4 PoolManager without swapping. The PoolManager calls the Charter hook, which lets only the vault add liquidity and sets the fee on each swap from the oracle's reference price. Depositors deposit and withdraw in kind. The same oracle supplies the reference price for every mark.">
+          <svg viewBox="0 0 900 400">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker>
+            </defs>
+            <rect class="box" x="16" y="30" width="196" height="86"/>
+            <text class="t" x="30" y="54">CURATOR</text>
+            <text x="30" y="76">Signs directives off-chain.</text>
+            <text x="30" y="94">Holds no funds.</text>
+
+            <rect class="box" x="16" y="158" width="196" height="86"/>
+            <text class="t" x="30" y="182">ANYONE</text>
+            <text x="30" y="204">Submits the directive</text>
+            <text x="30" y="222">and earns its bounty.</text>
+
+            <rect class="box" x="16" y="286" width="196" height="86"/>
+            <text class="t" x="30" y="310">DEPOSITORS</text>
+            <text x="30" y="332">Hold ERC-20 shares.</text>
+            <text x="30" y="350">Leave whenever they like.</text>
+
+            <rect class="box" x="336" y="30" width="250" height="342"/>
+            <text class="t" x="352" y="54">CHARTERVAULT</text>
+            <rect class="inner" x="352" y="68" width="218" height="78"/>
+            <text class="a" x="364" y="88">CHARTER CHECKS</text>
+            <text x="364" y="108">Signature, nonce, window, rate,</text>
+            <text x="364" y="126">price, trigger, ranges, budgets.</text>
+            <rect class="inner" x="352" y="160" width="218" height="78"/>
+            <text class="a" x="364" y="180">CUSTODY AND SHARES</text>
+            <text x="364" y="200">In kind and pro rata. Rounded</text>
+            <text x="364" y="218">against whoever is acting.</text>
+            <rect class="inner" x="352" y="252" width="218" height="104"/>
+            <text class="a" x="364" y="272">EPOCH RECORD</text>
+            <text x="364" y="292">Mark against holding. Fee on</text>
+            <text x="364" y="310">lasting gains. Capacity tiers.</text>
+            <text x="364" y="328">Drawdown limit and safe mode.</text>
+
+            <rect class="box" x="704" y="30" width="180" height="116"/>
+            <text class="t" x="718" y="54">V4 POOLMANAGER</text>
+            <text x="718" y="76">Positions kept apart by</text>
+            <text x="718" y="94">salt = strategy id. Idle</text>
+            <text x="718" y="112">tokens as ERC-6909</text>
+            <text x="718" y="130">claims.</text>
+
+            <rect class="box key" x="704" y="174" width="180" height="86"/>
+            <text class="t" x="718" y="198">CHARTERHOOK</text>
+            <text x="718" y="220">Liquidity from the vault</text>
+            <text x="718" y="238">only. Fee on every swap.</text>
+
+            <rect class="box" x="704" y="286" width="180" height="86"/>
+            <text class="t" x="718" y="310">ORACLE</text>
+            <text x="718" y="332">The reference price</text>
+            <text x="718" y="350">every mark is struck at.</text>
+
+            <path class="wire" d="M114 116V158" marker-end="url(#arrow)"/>
+            <text class="a" x="124" y="141">signed directive</text>
+            <path class="wire" d="M212 201H336" marker-end="url(#arrow)"/>
+            <text class="a" x="232" y="192">execute()</text>
+            <path class="wire" d="M212 329H336" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+            <text class="a" x="222" y="320">deposit, withdraw</text>
+            <path class="wire" d="M586 92H704" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+            <text class="a" x="594" y="83">remove, re-place</text>
+            <text class="a" x="606" y="110">never a swap</text>
+            <path class="wire" d="M794 146V174" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+            <text class="a" x="804" y="164">3 callbacks</text>
+            <path class="wire" d="M794 260V286" marker-end="url(#arrow)"/>
+            <text class="a" x="804" y="277">reference</text>
+            <path class="wire" d="M704 329H586" marker-end="url(#arrow)"/>
+            <text class="a" x="602" y="320">getReference()</text>
+          </svg>
+        </div>
+
+        <div class="stack">
+          <h3>From a pool to a record</h3>
+          <ol class="steps">
+            <li><div><h3>Someone creates a pool through the hook</h3><p><code>createPool</code> initializes the pool in the PoolManager and fixes its oracle, fee policy, capacity schedule, bounty limit and fee wait. Anyone may call it. The hook's <code>beforeInitialize</code> refuses a pool made any other way.</p></div></li>
+            <li><div><h3>Someone opens a strategy with a charter</h3><p><code>createStrategy</code> fixes the rulebook and names the curator, on a pool the hook has on its register. The vault refuses a charter beyond its own hard limits: a performance fee above 30%, or bounties that could add up to more than the pool allows in an epoch.</p></div></li>
+            <li><div><h3>Depositors join in kind</h3><p>Shares are plain ERC-20 tokens. A deposit brings both tokens in the strategy's current proportion, and a withdrawal takes them out the same way. Swap fees are collected before any share is counted.</p></div></li>
+            <li><div><h3>The curator signs a directive</h3><p>An EIP-712 message: target ranges and budgets, a time window, and a band the oracle's reference price must be inside when it runs. Anyone may submit it, and the strategy pays them a small bounty.</p></div></li>
+            <li><div><h3>The vault checks it, then re-places the liquidity</h3><p>If every check passes, the vault removes the strategy's positions and places the same tokens in the new ranges. Nothing is swapped. The hook's <code>beforeAddLiquidity</code> lets the new positions in because they come from the vault. Whatever does not fit a range waits as idle inventory.</p></div></li>
+            <li><div><h3>Traders swap, and the hook sets the fee</h3><p>On every swap the hook's <code>beforeSwap</code> asks the pool's policy for the fee, or for a halt. The fee is earned by the liquidity in range, and all of that liquidity belongs to strategies.</p></div></li>
+            <li><div><h3>Each epoch closes with a mark</h3><p><code>checkpoint</code> values the strategy at the reference price as if the pool sat there, compares it with holding the epoch's starting inventory, and emits the record. A gain above the high-water mark is set aside in fee shares, and they are paid once it has lasted. The capacity tier moves. A fall past the drawdown limit puts the strategy in safe mode.</p></div></li>
+          </ol>
+        </div>
+
+        <div class="stack">
+          <h3>The record, in three lines</h3>
+          <div class="formula">
+            <div><span>excess</span><span>what the strategy is worth now &divide; what its starting tokens are worth now</span></div>
+            <div><span>index</span><span>last index &times; excess. Above 1 means ahead of holding since the start.</span></div>
+            <div><span>fee</span><span>fee rate &times; the part of the index above the high-water mark, set aside in shares at every mark and paid once the gain has lasted</span></div>
+          </div>
+          <p class="fine">Both values are taken at the oracle's reference price, with swap fees earned counted in. A pool can make a gain outlast up to eight closes before its fee is paid. Shares set aside for a gain that is given back are burned.</p>
+        </div>
+
+        <div class="stack">
+          <h3>What is on chain</h3>
+          <div class="parts">
+            <div><span class="label">CharterHook</span><p>4.9 KB and three callbacks: pools only through <code>createPool</code>, liquidity only from the vault, and the swap fee, or a halt, from the pool's policy. It also keeps each pool's terms, fixed for good, where the vault reads them.</p></div>
+            <div><span class="label">CharterVault</span><p>Custody, share accounting and entry points only. 17.3 KB of the 24 KB contract limit, because the logic lives in linked libraries.</p></div>
+            <div><span class="label">CharterDirectives</span><p>The EIP-712 digest and every check a directive must pass, for curators that sign with a key or with a contract (ERC-1271).</p></div>
+            <div><span class="label">CharterEpochs</span><p>The mark against holding, the performance fee and its wait, the capacity tiers and the drawdown limit.</p></div>
+            <div><span class="label">CharterMath</span><p>Liquidity fitting, valuation at a reference price, uncollected fees and the exact token cost of a deposit.</p></div>
+            <div><span class="label">Policies and oracles</span><p>A static 0.30% fee policy and a replayed price feed today, both for tests and demos. A market-hours policy for tokenized stock pools is planned.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="article" id="rules">
+      <div class="margin"><span class="label seal">Article IV</span><span class="label">The rules</span></div>
+      <div class="content">
+        <h2>Six rules the product is made of</h2>
+        <p class="lead">These are not settings. Weakening one would make Charter a different product, so the code and its tests are arranged around them. Each is marked with the contract that holds it.</p>
+        <ol class="rules">
+          <li><div class="rule-top"><h3>Curators never swap</h3><span class="tags"><span class="where">Hook + vault</span><span class="state">Built</span></span></div><p>A rebalance removes positions and re-places the same tokens. No function lets a curator take custody of deposits or trade them, and the hook admits liquidity to the pool from the vault alone. The one payment a rebalance makes is the executor's bounty, which the pool caps per epoch.</p></li>
+          <li><div class="rule-top"><h3>Exit is never gated</h3><span class="tags"><span class="where">Hook + vault</span><span class="state">Built</span></span></div><p><code>withdraw</code> reads no oracle and has no pause, and the hook has no callback on removing liquidity. Safe mode, a stale price, a halted pool or a closed market cannot block it.</p></li>
+          <li><div class="rule-top"><h3>In kind and pro rata</h3><span class="tags"><span class="where">Vault</span><span class="state">Built</span></span></div><p>Deposits and withdrawals move both tokens in proportion, rounded against whoever is acting: up on the way in, down on the way out.</p></li>
+          <li><div class="rule-top"><h3>Marked at the oracle price</h3><span class="tags"><span class="where">Vault</span><span class="state">Built</span></span></div><p>Performance is never read from the pool's own price. It is read from the oracle the hook fixed when the pool was created. In the tests, pushing the pool price can neither lower a record nor freeze a strategy.</p></li>
+          <li><div class="rule-top"><h3>The swap fee belongs to the pool</h3><span class="tags"><span class="where">Hook</span><span class="state">Built</span></span></div><p>Several strategies share one pool under one fee policy. The hook asks that policy for the fee on every swap, so a curator cannot change what traders pay.</p></li>
+          <li><div class="rule-top"><h3>Loosening a rule takes time</h3><span class="tags"><span class="where">Vault</span><span class="state planned">Partly built</span></span></div><p>Tightening may be instant: a curator can freeze their own strategy at once. The timelock on loosening a charter is designed and not yet built. A pool's own terms, fixed through the hook, cannot change at all.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="article" id="benefits">
+      <div class="margin"><span class="label seal">Article V</span><span class="label">Benefits</span></div>
+      <div class="content">
+        <h2>What changes for each side</h2>
+        <div class="trio">
+          <div>
+            <span class="label seal">Depositors</span>
+            <h3>Risk you can read before you deposit</h3>
+            <p>The charter says how far a curator can go. The record says how they have done against doing nothing. You pay a fee for that difference, not for the market going up, and you can leave in one call.</p>
+          </div>
+          <div>
+            <span class="label seal">Curators</span>
+            <h3>A record without taking custody</h3>
+            <p>Run a strategy from a signing key. Your results are written by the contract, so nobody has to take your word. Each epoch ahead of holding doubles how much the strategy may take in.</p>
+          </div>
+          <div>
+            <span class="label seal">Pools</span>
+            <h3>One pool, many strategies</h3>
+            <p>Curators compete inside a shared pool, so liquidity is not split across copies. The pool's creator fixes the oracle, fee policy and capacity schedule once, in public, through the hook.</p>
+          </div>
+        </div>
+        <div class="scroll">
+          <table class="compare">
+            <thead><tr><th scope="col">Question</th><th scope="col">A typical managed liquidity vault</th><th scope="col">Charter</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Who can move the funds?</th><td>The manager's strategy contract, often with the right to swap.</td><td>Only the vault. The curator signs instructions and cannot take custody or swap.</td></tr>
+              <tr><th scope="row">What does the pool itself enforce?</th><td>Nothing. The vault is one liquidity provider among many, and the pool knows none of its rules.</td><td>A hook admits only the vault's liquidity, fixes the pool's terms at creation and sets the fee on every swap.</td></tr>
+              <tr><th scope="row">What limits the manager?</th><td>Their own policy, which they can change.</td><td>An on-chain charter, checked on every instruction.</td></tr>
+              <tr><th scope="row">Who writes the track record?</th><td>The manager, usually as a yield figure.</td><td>The contract, each epoch, against holding the same tokens.</td></tr>
+              <tr><th scope="row">What is the fee charged on?</th><td>Often all growth, the market's included.</td><td>Lasting excess over holding, above a high-water mark.</td></tr>
+              <tr><th scope="row">Can leaving be stopped?</th><td>Withdrawals can be paused or queued.</td><td>No. <code>withdraw</code> has no pause and depends on no oracle.</td></tr>
+              <tr><th scope="row">How much can a new manager take?</th><td>Whatever arrives.</td><td>A cap that doubles with each epoch ahead of holding, and halves after one behind.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine">The left column describes common designs in general, not any one product. Charter does not remove the loss a liquidity position takes when prices move; it measures that loss honestly and stops paying for it.</p>
+      </div>
+    </section>
+
+    <section class="article" id="simulation">
+      <div class="margin"><span class="label seal">Article VI</span><span class="label">Simulation</span></div>
+      <div class="content">
+        <h2>Four curators, one pool, twelve epochs</h2>
+        <p class="lead">Each curator has a different charter. They share one pool, as the hook has them do: the only liquidity in it is theirs, and every swap pays the pool's 0.30% fee. The model moves a price, pays that fee to whatever liquidity is in range, runs every rebalance without swapping, and closes each weekly epoch with the vault's arithmetic: excess over holding, the high-water-mark fee, tiers, and the drawdown limit. Change the market or the rules and it runs again.</p>
+
+        <div class="sim" id="sim">
+          <form class="sim-controls" id="controls" autocomplete="off">
+            <fieldset>
+              <legend>The market</legend>
+              <div class="control"><label for="volatility">Daily volatility</label><output id="volatility-out" for="volatility"></output><input type="range" id="volatility" min="1" max="8" step="0.5" value="3"></div>
+              <div class="control"><label for="activity">Trading volume a day, &times; deposits</label><output id="activity-out" for="activity"></output><input type="range" id="activity" min="0" max="2" step="0.05" value="0.75"></div>
+            </fieldset>
+            <fieldset>
+              <legend>The rules</legend>
+              <div class="control"><label for="fee">Performance fee</label><output id="fee-out" for="fee"></output><input type="range" id="fee" min="0" max="30" step="1" value="10"></div>
+              <div class="control"><label for="wait">Fee wait, in closes</label><output id="wait-out" for="wait"></output><input type="range" id="wait" min="0" max="4" step="1" value="0"></div>
+              <div class="control"><label for="drawdown">Drawdown limit</label><output id="drawdown-out" for="drawdown"></output><input type="range" id="drawdown" min="5" max="40" step="1" value="20"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Your curator's charter</legend>
+              <div class="control"><label for="width">Range, either side of the price</label><output id="width-out" for="width"></output><input type="range" id="width" min="1" max="40" step="1" value="12"></div>
+              <div class="control"><label for="limit">Rebalances allowed an epoch</label><output id="limit-out" for="limit"></output><input type="range" id="limit" min="0" max="12" step="1" value="2"></div>
+            </fieldset>
+          </form>
+
+          <div class="sim-bar">
+            <button type="button" class="button small" id="replay">Replay</button>
+            <button type="button" class="button small quiet" id="reseed">New market</button>
+            <span class="label" id="clock"></span>
+            <input type="range" id="scrub" min="0" max="336" step="1" value="336" aria-label="Move through the twelve epochs">
+          </div>
+
+          <p class="headline" id="headline"></p>
+          <div class="picker" id="picker" role="group" aria-label="Whose range to draw on the price chart"></div>
+
+          <div class="charts" id="charts">
+            <span class="chart-title" id="price-title"></span>
+            <div class="chart" id="price-chart"></div>
+            <span class="chart-title">Record: each strategy against holding its own tokens</span>
+            <div class="chart" id="index-chart"></div>
+            <div class="tip" id="tip" hidden></div>
+          </div>
+
+          <div class="board">
+            <table>
+              <thead><tr>
+                <th scope="col">Curator</th><th scope="col">Charter</th><th scope="col" class="num">Against holding</th><th scope="col" class="num">Tier, cap</th><th scope="col" class="num">Deposits</th><th scope="col" class="num">Rebalances</th><th scope="col" class="num">Refused</th><th scope="col" class="num">Bounties</th><th scope="col" class="num">Curator's fees</th><th scope="col">State</th>
+              </tr></thead>
+              <tbody id="board"></tbody>
+            </table>
+          </div>
+
+          <div class="log">
+            <span class="label">What the vault did</span>
+            <ol id="log"></ol>
+          </div>
+        </div>
+
+        <p class="fine"><strong>What this is.</strong> A simplified model that runs in your browser. The epoch arithmetic follows the contract. The market does not: the price is a random walk, trading volume is a number you set, and depositors are assumed to add a quarter after an epoch ahead of holding (up to the cap), take a tenth out after one behind, and all leave when a strategy enters safe mode. Amounts are in the quote token; each strategy starts with 100,000. It shows how the rules respond. It predicts nothing about returns.</p>
+      </div>
+    </section>
+
+    <section class="article" id="growth">
+      <div class="margin"><span class="label seal">Article VII</span><span class="label">Growth</span></div>
+      <div class="content">
+        <h2>How it grows</h2>
+        <div class="pair">
+          <div class="stack">
+            <h3>Capacity is earned, one doubling at a time</h3>
+            <p>A new strategy can take only the pool's base amount. Each epoch that closes ahead of holding raises its tier and doubles the cap, up to tier 8. An epoch behind takes a tier away. A curator grows by results, and the damage a new one can do is small.</p>
+          </div>
+          <div>
+            <div class="ladder" aria-hidden="true">
+              <div style="height:20%">1&times;</div><div style="height:30%">2&times;</div><div style="height:40%">4&times;</div><div style="height:50%">8&times;</div><div style="height:60%">16&times;</div><div style="height:70%">32&times;</div><div style="height:80%">64&times;</div><div style="height:90%">128&times;</div><div style="height:100%">256&times;</div>
+            </div>
+            <div class="ladder-axis" aria-hidden="true"><span>T0</span><span>T1</span><span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>T8</span></div>
+            <p class="fine" style="margin-top:8px">Deposit cap by tier, as a multiple of the pool's base capacity. Bar heights are on a doubling scale.</p>
+          </div>
+        </div>
+
+        <div class="trio">
+          <div><span class="label seal">Records are public events</span><p>Every close emits the full record. Anyone can rank curators, build an index of them, or allocate across them, without asking Charter.</p></div>
+          <div><span class="label seal">Pools are open templates</span><p>Whoever creates a pool through the hook chooses its oracle, fee policy and capacity schedule. A new kind of asset needs a new policy module behind the same hook. The hook and the vault stay as they are.</p></div>
+          <div><span class="label seal">Revenue follows results</span><p>The protocol takes a cut of performance fees, which the vault holds to 20% at most. It earns only when a curator has beaten holding.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="article" id="roadmap">
+      <div class="margin"><span class="label seal">Article VIII</span><span class="label">Roadmap</span></div>
+      <div class="content">
+        <h2>What is built, and what comes next</h2>
+        <p>The contracts under Built are in the repository and covered by its tests. The scripts and the app were run on a local chain. Nothing under Planned is written yet, except where a line says so.</p>
+
+        <div class="stack">
+          <div class="road-head">
+            <h3>Built</h3>
+            <span class="label">24 November to 3 December 2026</span>
+          </div>
+          <ol class="ledger">
+            <li>
+              <span class="label when">24 Nov</span>
+              <div class="entry">
+                <h3>The hook and the vault</h3>
+                <p><code>createPool</code> fixes a pool's terms for good, only the vault may add liquidity, and the pool's policy sets the fee on every swap or halts it. In the vault: strategies under a charter, deposits and withdrawals in kind, and a rebalance that swaps nothing.</p>
+              </div>
+              <span class="tags"><span class="where">Hook + vault</span><span class="state">Built</span></span>
+            </li>
+            <li>
+              <span class="label when">25 Nov</span>
+              <div class="entry">
+                <h3>Signed directives</h3>
+                <p><code>execute</code> runs a curator's EIP-712 directive only if it passes every check in the charter, and pays whoever sent it a bounty. <code>cancel</code> voids what has been signed, and <code>freeze</code> lets a curator stop their own strategy at once.</p>
+              </div>
+              <span class="tags"><span class="where">Vault</span><span class="state">Built</span></span>
+            </li>
+            <li>
+              <span class="label when">27 Nov</span>
+              <div class="entry">
+                <h3>The epoch record</h3>
+                <p><code>checkpoint</code> closes an epoch and scores it against holding the same tokens. The score sets the performance fee above a high-water mark, the tier of the deposit cap and the drawdown limit, which <code>poke</code> can test at any time. Each pool also caps what executors are paid per epoch.</p>
+              </div>
+              <span class="tags"><span class="where">Vault</span><span class="state">Built</span></span>
+            </li>
+            <li>
+              <span class="label when">30 Nov</span>
+              <div class="entry">
+                <h3>Evidence, the fee wait and a deployment script</h3>
+                <p>A test plays two curators, an arbitrageur and traders through one pool, and the record pays one curator and freezes the other. A pool can make a gain outlast up to eight closes before its fee is paid. A deployment script for a public test network passed a dry run against Unichain Sepolia.</p>
+              </div>
+              <span class="tags"><span class="where">Tests + scripts</span><span class="state">Built</span></span>
+            </li>
+            <li>
+              <span class="label when">3 Dec</span>
+              <div class="entry">
+                <h3>A review, its fixes and the fee escrow</h3>
+                <p>A review found four faults. Three are fixed: who may make a strategy's first deposit, how an emptied strategy is scored, and a fee that fell on depositors who joined after the gain, which is now set aside in escrow at every deposit. The fourth is narrowed, not closed.</p>
+              </div>
+              <span class="tags"><span class="where">Vault</span><span class="state">Built</span></span>
+            </li>
+            <li>
+              <span class="label when">3 Dec</span>
+              <div class="entry">
+                <h3>The app</h3>
+                <p>A screen each for depositors, curators and traders, beside a live chart of the pool and the selected strategy's record. It signs real directives and sends real transactions to the contracts. It runs on a local chain only and has no wallet connection.</p>
+              </div>
+              <span class="tags"><span class="where">Local chain</span><span class="state">Built</span></span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="stack">
+          <div class="road-head">
+            <h3>Planned</h3>
+            <span class="label">In this order, without dates</span>
+          </div>
+          <ol class="timeline">
+            <li>
+              <div class="rule-top"><span class="label when">Next</span><span class="state planned">Planned</span></div>
+              <h3>The rest of the exit rights</h3>
+              <ul>
+                <li>The way out of safe mode: anyone can move a frozen strategy's liquidity into the safe range its charter names, and the curator can reopen it after the charter's timelock. Entering safe mode is built.</li>
+                <li>A timelock on charter changes: <code>proposeCharter</code>, then <code>applyCharter</code> once the notice has run</li>
+                <li><code>migrate</code>, which moves a depositor between two strategies on one pool in one transaction, with no swap</li>
+                <li>The contracts on a public test network. The script is written.</li>
+              </ul>
+            </li>
+            <li>
+              <div class="rule-top"><span class="label when">Then</span><span class="state planned">Planned</span></div>
+              <h3>Real markets</h3>
+              <ul>
+                <li>A market-hours policy for tokenized stock pools, behind the same <code>beforeSwap</code>: the fee depends on whether the stock's own market is open, closed or reopening</li>
+                <li>Production oracle adapters, with rules on how fresh a price must be</li>
+                <li>The fee escrow&rsquo;s remaining limit settled, then an audit</li>
+                <li>A wallet connection, so the app runs on a public test network with live curators</li>
+              </ul>
+            </li>
+            <li>
+              <div class="rule-top"><span class="label when">Later</span><span class="state planned">Planned</span></div>
+              <h3>A market for curators</h3>
+              <ul>
+                <li>Leaderboards read straight from the <code>EpochClosed</code> events</li>
+                <li>Curator bonds, so a bad record costs something</li>
+                <li>Bounties for whoever closes an epoch</li>
+                <li>Baskets and more pool policies</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+
+        <p class="fine"><strong>What the gap means today.</strong> Until the first column is built, a strategy that enters safe mode stays there, and a charter cannot be changed at all. Withdrawals are open in every case. Demo Day is 11 December 2026; nothing after it has a date.</p>
+      </div>
+    </section>
+
+    <section class="article" id="status">
+      <div class="margin"><span class="label seal">Article IX</span><span class="label">Where it stands</span></div>
+      <div class="content">
+        <h2>Built in ten days. Not audited.</h2>
+        <div class="status">
+          <ul>
+            <li><strong>Do not use it with real funds.</strong> Charter is a submission to cohort 11 of the Uniswap Hook Incubator hookathon, run by Atrium Academy, on the theme Active Management and Curation. It was built in the ten days to 3 December 2026.</li>
+            <li><strong>What the hook is:</strong> one contract of 4.9 KB with three callbacks and no return deltas. Sixteen tests cover its gates: who may create a pool, who may add liquidity, what a swap pays and when it halts.</li>
+            <li><strong>What the tests show:</strong> 279 unit, fuzz and invariant tests against a real v4 PoolManager, including that every holder can always exit and that a rebalance into valid ranges never reverts.</li>
+            <li><strong>What a review found:</strong> four faults on 3 December. Three are fixed. The fee is now set aside in escrow at every deposit, so a depositor who joins after a gain pays no fee on it. The fourth is narrowed, not closed: a holder who leaves before the next mark pays no fee on the gain since the last one. The escrow has a limit of its own: it is one pool, so when a marked gain is given back after others joined partway up, holders pay part of a fee on a gain that did not last. A test measures a fee worth 3.01 quote tokens paid where 2 were due.</li>
+            <li><strong>Not built yet:</strong> the rest of safe mode, the charter timelock, migration and the market-hours policy. Nothing is deployed to a public network.</li>
+            <li><strong>No promise of returns.</strong> There is no long-run data for the pools Charter is aimed at, and nothing on this page is financial or legal advice.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span class="label">Charter Finance</span>
+      <span class="label">Uniswap Hook Incubator, cohort 11 &middot; Demo Day 11 December 2026</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+/*__SIM__*/
+
+(() => {
+  const byId = (id) => document.getElementById(id);
+  const escapeHtml = (text) => String(text).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+  // In-page links scroll by script, so they work wherever the page is shown.
+  document.querySelectorAll("[data-jump]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const target = byId(link.dataset.jump);
+      if (!target) return;
+      event.preventDefault();
+      const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    });
+  });
+
+  // ---------------------------------------------------------------- the hero's directive
+  const CHECKS = [
+    ["safe", "Strategy is not in safe mode"],
+    ["charter", "Signed under the current charter"],
+    ["signature", "Signed by the strategy's curator"],
+    ["nonce", "Nonce is the strategy's current one"],
+    ["window", "Inside its time window"],
+    ["rate", "Within the epoch's rate limits"],
+    ["spot", "Pool price near the oracle reference"],
+    ["trigger", "Reference price inside the trigger band"],
+    ["policy", "Pool policy allows a rebalance"],
+    ["ranges", "Ranges inside the charter's width and distance"],
+    ["budget", "Budgets within the inventory"],
+  ];
+  const FIELDS = [
+    ["strategyId", "1"],
+    ["charterHash", "0x51c4…9be2"],
+    ["nonce", "7"],
+    ["window", "09:30:00 to 09:45:00 UTC"],
+    ["trigger band", "ticks −230,460 to −230,040"],
+    ["range", "ticks −230,880 to −229,620, all of both tokens"],
+    ["signed by", "0x7a3f…c1d4, the curator"],
+    ["this epoch", "2 of 4 rebalances used"],
+  ];
+  const CASES = [
+    { key: "ok", label: "In bounds" },
+    { key: "wide", label: "Range too wide", fail: "ranges", error: "RangeWidthOutOfBounds()", field: "range", value: "ticks −236,400 to −224,400, all of both tokens", why: "The range is 12,000 ticks wide. This charter allows 6,000." },
+    { key: "rate", label: "Over the limit", fail: "rate", error: "RebalanceLimitReached()", field: "this epoch", value: "4 of 4 rebalances used", why: "The charter allows four rebalances an epoch, and four have run." },
+    { key: "signer", label: "Wrong signer", fail: "signature", error: "InvalidSignature()", field: "signed by", value: "0x9d02…77aa, not the curator", why: "Only the strategy's curator can sign for it." },
+    { key: "late", label: "Expired", fail: "window", error: "DirectiveExpired()", field: "window", value: "09:30:00 to 09:45:00 UTC (it is 09:52)", why: "The curator set a deadline, and it has passed." },
+  ];
+
+  function showCase(key) {
+    const chosen = CASES.find((c) => c.key === key) || CASES[0];
+    byId("cases").querySelectorAll("[data-case]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.case === chosen.key)));
+    byId("fields").innerHTML = FIELDS.map(([name, value]) => {
+      const changed = chosen.field === name;
+      return `<dt>${escapeHtml(name)}</dt><dd${changed ? ' class="changed"' : ""}>${escapeHtml(changed ? chosen.value : value)}</dd>`;
+    }).join("");
+    const failAt = chosen.fail ? CHECKS.findIndex(([id]) => id === chosen.fail) : -1;
+    byId("checks").innerHTML = CHECKS.map(([, text], i) => {
+      const state = failAt === -1 || i < failAt ? "" : i === failAt ? "fail" : "skipped";
+      const suffix = state === "skipped" ? " (not reached)" : "";
+      return `<li class="${state}">${escapeHtml(text + suffix)}</li>`;
+    }).join("");
+    const stamp = byId("stamp");
+    stamp.textContent = chosen.fail ? "Reverted" : "Executed";
+    stamp.classList.toggle("bad", Boolean(chosen.fail));
+    byId("verdict").textContent = chosen.fail
+      ? `${chosen.error} ${chosen.why} Nothing moves.`
+      : "Positions removed and re-placed in the new range. No swap. 5 USDC bounty to whoever submitted it.";
+  }
+  byId("cases").innerHTML = CASES.map((c) => `<button type="button" data-case="${c.key}" aria-pressed="false">${escapeHtml(c.label)}</button>`).join("");
+  byId("cases").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-case]");
+    if (button) showCase(button.dataset.case);
+  });
+  showCase("ok");
+
+  // ---------------------------------------------------------------- the simulation
+  const CURATORS = [
+    { key: "careful", name: "Careful", halfWidth: 0.25, maxRebalances: 1, color: "var(--s-careful)" },
+    { key: "active", name: "Active", halfWidth: 0.06, maxRebalances: 4, color: "var(--s-active)" },
+    { key: "chaser", name: "Chaser", halfWidth: 0.015, maxRebalances: 8, chases: true, color: "var(--s-chaser)" },
+    { key: "you", name: "Yours", halfWidth: 0.12, maxRebalances: 2, color: "var(--s-you)" },
+  ];
+  const EPOCHS = 12;
+  const state = { seed: 11, selected: "active", cursor: EPOCHS * SIM.STEPS_PER_EPOCH, result: null, timer: 0, hover: null };
+
+  const percent = (ratio, digits = 1) => {
+    const value = (ratio - 1) * 100;
+    const text = Math.abs(value).toFixed(digits);
+    return (value > 0 && Number(text) !== 0 ? "+" : value < 0 && Number(text) !== 0 ? "−" : "") + text + "%";
+  };
+  const amount = (value) => {
+    if (value >= 1e6) return (value / 1e6).toFixed(2) + "m";
+    if (value >= 1e4) return Math.round(value / 1e3) + "k";
+    return Math.round(value).toLocaleString("en-US");
+  };
+  const curatorOf = (key) => CURATORS.find((c) => c.key === key);
+
+  function readControls() {
+    const number = (id) => Number(byId(id).value);
+    const you = curatorOf("you");
+    you.halfWidth = number("width") / 100;
+    you.maxRebalances = number("limit");
+    byId("volatility-out").textContent = number("volatility").toFixed(1) + "%";
+    byId("activity-out").textContent = number("activity").toFixed(2) + "×";
+    byId("fee-out").textContent = number("fee") + "%";
+    byId("wait-out").textContent = number("wait") === 0 ? "none" : String(number("wait"));
+    byId("drawdown-out").textContent = number("drawdown") + "%";
+    byId("width-out").textContent = "±" + number("width") + "%";
+    byId("limit-out").textContent = String(number("limit"));
+    return {
+      seed: state.seed,
+      dailyVolatility: number("volatility") / 100,
+      activity: number("activity"),
+      performanceFee: number("fee") / 100,
+      feeWait: number("wait"),
+      drawdownLimit: number("drawdown") / 100,
+      epochs: EPOCHS,
+      curators: CURATORS,
+    };
+  }
+
+  function compute() {
+    state.result = SIM.run(readControls());
+    renderAll();
+  }
+
+  // ---- charts
+  const PAD = { left: 46, right: 74, top: 10, bottom: 24 };
+
+  function niceTicks(min, max, count) {
+    const span = max - min || 1;
+    const raw = span / count;
+    const power = 10 ** Math.floor(Math.log10(raw));
+    const step = [1, 2, 2.5, 5, 10].map((m) => m * power).find((s) => s >= raw);
+    const ticks = [];
+    for (let v = Math.ceil(min / step) * step; v <= max + step * 1e-9; v += step) ticks.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+    return ticks;
+  }
+
+  function pathOf(values, upto, x, y) {
+    let d = "";
+    let pen = false;
+    for (let i = 0; i <= upto; i += 1) {
+      const v = values[i];
+      if (v === null || v === undefined) {
+        pen = false;
+        continue;
+      }
+      d += (pen ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1);
+      pen = true;
+    }
+    return d;
+  }
+
+  function frameOf(width, height, steps) {
+    const plotWidth = Math.max(width - PAD.left - PAD.right, 60);
+    const x = (step) => PAD.left + (step / steps) * plotWidth;
+    return { plotWidth, x, bottom: height - PAD.bottom };
+  }
+
+  function epochAxis(width, height, steps, perEpoch) {
+    const { x, bottom } = frameOf(width, height, steps);
+    const every = width < 520 ? 3 : width < 760 ? 2 : 1;
+    let out = "";
+    for (let e = 0; e <= steps / perEpoch; e += 1) {
+      out += `<line class="grid" x1="${x(e * perEpoch)}" x2="${x(e * perEpoch)}" y1="${PAD.top}" y2="${bottom}"/>`;
+      if (e > 0 && e % every === 0) out += `<text x="${x(e * perEpoch)}" y="${height - 7}" text-anchor="middle">${e}</text>`;
+    }
+    out += `<text x="${PAD.left}" y="${height - 7}" text-anchor="start">epoch</text>`;
+    return out;
+  }
+
+  function crosshair(width, height, steps) {
+    if (state.hover === null) return "";
+    const { x, bottom } = frameOf(width, height, steps);
+    return `<line class="cross" x1="${x(state.hover)}" x2="${x(state.hover)}" y1="${PAD.top}" y2="${bottom}"/>`;
+  }
+
+  function renderPriceChart() {
+    const host = byId("price-chart");
+    const { result, cursor } = state;
+    const width = Math.max(host.clientWidth, 300);
+    const height = 190;
+    const { x, bottom } = frameOf(width, height, result.steps);
+    const chosen = curatorOf(state.selected);
+    const band = result.series.find((s) => s.key === state.selected);
+    const low = Math.min(...result.price) * 0.94;
+    const high = Math.max(...result.price) * 1.06;
+    const y = (v) => PAD.top + (1 - (Math.min(Math.max(v, low), high) - low) / (high - low)) * (bottom - PAD.top);
+
+    let svg = epochAxis(width, height, result.steps, result.stepsPerEpoch);
+    for (const tick of niceTicks(low, high, 4)) {
+      svg += `<line class="grid" x1="${PAD.left}" x2="${x(result.steps)}" y1="${y(tick)}" y2="${y(tick)}"/><text x="${PAD.left - 7}" y="${y(tick) + 3.5}" text-anchor="end">${Number(tick.toFixed(2))}</text>`;
+    }
+    // The selected curator's range: one block per step it stood for.
+    let blocks = "";
+    for (let i = 0; i < cursor; i += 1) {
+      if (band.lower[i] === null || band.upper[i] === null) continue;
+      const top = y(band.upper[i]);
+      blocks += `M${x(i).toFixed(1)} ${top.toFixed(1)}H${x(i + 1).toFixed(1)}V${y(band.lower[i]).toFixed(1)}H${x(i).toFixed(1)}Z`;
+    }
+    svg += `<path d="${blocks}" style="fill:${chosen.color};opacity:0.2"/>`;
+    svg += `<path class="price" d="${pathOf(result.price, cursor, x, y)}"/>`;
+    svg += `<circle class="ring" cx="${x(cursor)}" cy="${y(result.price[cursor])}" r="4" style="fill:var(--ink)"/>`;
+    svg += `<text class="name" x="${x(cursor) + 9}" y="${y(result.price[cursor]) + 4}">${result.price[cursor].toFixed(1)}</text>`;
+    svg += crosshair(width, height, result.steps);
+    host.innerHTML = `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="The price over twelve epochs with ${chosen.name}'s liquidity range shaded">${svg}</svg>`;
+    byId("price-title").textContent = `Price, with the range ${chosen.name === "Yours" ? "your curator" : chosen.name} holds`;
+  }
+
+  function renderIndexChart() {
+    const host = byId("index-chart");
+    const { result, cursor } = state;
+    const width = Math.max(host.clientWidth, 300);
+    const height = 260;
+    const { x, bottom } = frameOf(width, height, result.steps);
+    const all = result.series.flatMap((s) => s.live.filter((v) => v !== null));
+    const low = Math.min(0.98, ...all) - 0.01;
+    const high = Math.max(1.02, ...all) + 0.01;
+    const y = (v) => PAD.top + (1 - (v - low) / (high - low)) * (bottom - PAD.top);
+
+    let svg = epochAxis(width, height, result.steps, result.stepsPerEpoch);
+    for (const tick of niceTicks((low - 1) * 100, (high - 1) * 100, 5)) {
+      const level = 1 + tick / 100;
+      svg += `<line class="${tick === 0 ? "zero" : "grid"}" x1="${PAD.left}" x2="${x(result.steps)}" y1="${y(level)}" y2="${y(level)}"/><text x="${PAD.left - 7}" y="${y(level) + 3.5}" text-anchor="end">${tick > 0 ? "+" : tick < 0 ? "−" : ""}${Number(Math.abs(tick).toFixed(2))}%</text>`;
+    }
+    const ends = [];
+    result.series.forEach((s) => {
+      const c = curatorOf(s.key);
+      svg += `<path class="line" d="${pathOf(s.live, cursor, x, y)}" style="stroke:${c.color}"/>`;
+      let last = Math.min(cursor, s.live.length - 1);
+      while (last > 0 && s.live[last] === null) last -= 1;
+      const frozen = result.events.find((e) => e.kind === "frozen" && e.key === s.key && e.step <= cursor);
+      ends.push({ c, step: last, value: s.live[last], frozen: Boolean(frozen) });
+    });
+    // End labels, with the baseline's among them, nudged apart so none sits on another.
+    const baseline = { value: 1 };
+    const labels = [...ends.filter((e) => e.step === cursor), baseline].sort((a, b) => y(a.value) - y(b.value));
+    let floor = -Infinity;
+    for (const label of labels) {
+      label.at = Math.max(y(label.value), floor + 13);
+      floor = label.at;
+    }
+    svg += `<text x="${x(result.steps) + 9}" y="${baseline.at + 3.5}">holding</text>`;
+    for (const end of ends) {
+      const cx = x(end.step);
+      const cy = y(end.value);
+      if (end.frozen) {
+        svg += `<path d="M${cx - 5} ${cy - 5}L${cx + 5} ${cy + 5}M${cx - 5} ${cy + 5}L${cx + 5} ${cy - 5}" style="stroke:${end.c.color};stroke-width:2.4;fill:none"/>`;
+        svg += `<text class="name" x="${cx + 9}" y="${cy + 15}" ${cx > width - 150 ? 'text-anchor="end" dx="-18"' : ""}>${end.c.name}: safe mode</text>`;
+      } else {
+        svg += `<circle class="ring" cx="${cx}" cy="${cy}" r="4" style="fill:${end.c.color}"/>`;
+        if (end.at !== undefined) svg += `<text class="name" x="${cx + 9}" y="${end.at + 4}">${end.c.name}</text>`;
+      }
+    }
+    svg += crosshair(width, height, result.steps);
+    host.innerHTML = `<svg viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="Each strategy's record against holding its own tokens, over twelve epochs">${svg}</svg>`;
+  }
+
+  // ---- table, log and headline
+  function frozenBy(cursor) {
+    const map = {};
+    for (const e of state.result.events) if (e.kind === "frozen" && e.step <= cursor) map[e.key] = e;
+    return map;
+  }
+
+  function renderBoard() {
+    const { result, cursor } = state;
+    const closed = Math.floor(cursor / result.stepsPerEpoch);
+    const rows = result.snapshots[closed];
+    const frozen = frozenBy(cursor);
+    byId("board").innerHTML = rows
+      .map((row) => {
+        const c = curatorOf(row.key);
+        const style = c.chases ? "re-centres as it drifts" : "moves when out of range";
+        const gone = Boolean(frozen[row.key]);
+        const record = percent(gone ? frozen[row.key].index : row.index);
+        return `<tr>
+          <td><span class="who"><span class="swatch" style="background:${c.color}"></span>${c.name}</span><span class="how">${style}</span></td>
+          <td class="nowrap">±${(c.halfWidth * 100).toFixed(c.halfWidth < 0.02 ? 1 : 0)}%, ${c.maxRebalances} an epoch</td>
+          <td class="num">${record}</td>
+          <td class="num">${row.tier}, ${amount(row.capacity)}</td>
+          <td class="num">${gone ? "0" : amount(row.deposits)}</td>
+          <td class="num">${row.rebalances}</td>
+          <td class="num">${row.refused}</td>
+          <td class="num">${amount(row.bounties)}</td>
+          <td class="num">${amount(row.curatorEarned)}</td>
+          <td><span class="pill${gone ? " bad" : ""}">${gone ? "Safe mode" : "Running"}</span></td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  function sentence(e) {
+    const name = curatorOf(e.key).name === "Yours" ? "Your curator" : curatorOf(e.key).name;
+    if (e.kind === "fee") return `${name} earned a performance fee: ${(e.value * 100).toFixed(2)}% of the strategy, paid in shares.`;
+    if (e.kind === "tierUp") return `${name} closed ahead of holding and moved up to tier ${e.value}. Its cap is now ${amount(SIM.BASE_CAPACITY * 2 ** e.value)}.`;
+    if (e.kind === "tierDown") return `${name} closed behind holding and dropped to tier ${e.value}.`;
+    if (e.kind === "refused") return `The charter refused ${e.value} of ${name === "Your curator" ? "your curator's" : name + "'s"} directives: over the limit of ${curatorOf(e.key).maxRebalances} an epoch.`;
+    return `${name} fell ${(e.value * 100).toFixed(1)}% behind its peak against holding. Safe mode: no more directives. Its depositors left, in kind.`;
+  }
+
+  function renderLog() {
+    const shown = state.result.events.filter((e) => e.step <= state.cursor).slice(-60).reverse();
+    byId("log").innerHTML = shown.length
+      ? shown.map((e) => `<li><span>Epoch ${e.epoch}</span><span>${escapeHtml(sentence(e))}</span></li>`).join("")
+      : "<li><span>Start</span><span>Four strategies open with 100,000 each, half in each token.</span></li>";
+  }
+
+  function renderHeadline() {
+    const { result, cursor } = state;
+    const closed = Math.floor(cursor / result.stepsPerEpoch);
+    const rows = result.snapshots[closed];
+    const frozen = frozenBy(cursor);
+    const running = rows.filter((r) => !frozen[r.key]);
+    const parts = [];
+    if (closed === 0) {
+      parts.push("No epoch has closed yet.");
+    } else {
+      const best = running.reduce((a, b) => (a && a.index >= b.index ? a : b), null);
+      if (best) {
+        const name = curatorOf(best.key).name === "Yours" ? "Your curator" : curatorOf(best.key).name;
+        const span = `After ${closed} ${closed === 1 ? "epoch" : "epochs"}`;
+        const lead = ((best.index - 1) * 100).toFixed(1);
+        parts.push(best.index > 1.0005 ? `${span}, ${name} is ${lead}% ahead of holding, and its curator holds fee shares worth ${amount(best.curatorEarned)}.` : `${span}, nobody is ahead of holding, so no new fee is owed.`);
+      }
+    }
+    for (const key of Object.keys(frozen)) {
+      const name = curatorOf(key).name === "Yours" ? "Your curator" : curatorOf(key).name;
+      parts.push(`${name} hit the drawdown limit in epoch ${frozen[key].epoch} and was frozen.`);
+    }
+    byId("headline").textContent = parts.join(" ");
+  }
+
+  byId("picker").innerHTML = CURATORS.map((c) => `<button type="button" data-pick="${c.key}" aria-pressed="false"><span class="swatch" style="background:${c.color}"></span>${c.name}</button>`).join("");
+  function renderPicker() {
+    byId("picker").querySelectorAll("[data-pick]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pick === state.selected)));
+  }
+
+  function renderClock() {
+    const { result, cursor } = state;
+    const epoch = Math.min(Math.floor(cursor / result.stepsPerEpoch) + 1, EPOCHS);
+    const day = Math.floor((cursor % result.stepsPerEpoch) / SIM.STEPS_PER_DAY) + 1;
+    byId("clock").textContent = cursor >= result.steps ? `Market ${state.seed} · done` : `Epoch ${epoch} · day ${day}`;
+    byId("scrub").value = String(cursor);
+  }
+
+  function renderCharts() {
+    renderPriceChart();
+    renderIndexChart();
+  }
+
+  function renderAll() {
+    renderClock();
+    renderHeadline();
+    renderPicker();
+    renderCharts();
+    renderBoard();
+    renderLog();
+  }
+
+  // ---- hover: one crosshair across both charts, and a tooltip
+  function onPointer(event) {
+    const host = byId("index-chart");
+    const box = host.getBoundingClientRect();
+    const width = Math.max(host.clientWidth, 300);
+    const { plotWidth } = frameOf(width, 100, state.result.steps);
+    const raw = Math.round(((event.clientX - box.left - PAD.left) / plotWidth) * state.result.steps);
+    const step = Math.min(Math.max(raw, 0), state.cursor);
+    state.hover = step;
+    renderCharts();
+    const tip = byId("tip");
+    const { result } = state;
+    const epoch = Math.min(Math.floor(step / result.stepsPerEpoch) + 1, EPOCHS);
+    const day = Math.floor((step % result.stepsPerEpoch) / SIM.STEPS_PER_DAY) + 1;
+    tip.innerHTML =
+      `<b>Epoch ${epoch}, day ${day} · price ${result.price[step].toFixed(1)}</b>` +
+      result.series
+        .map((s) => {
+          const c = curatorOf(s.key);
+          const v = s.live[step];
+          return `<div><span class="swatch" style="background:${c.color}"></span><span>${c.name}</span><span>${v === null ? "left" : percent(v, 2)}</span></div>`;
+        })
+        .join("");
+    tip.hidden = false;
+    const wrap = byId("charts").getBoundingClientRect();
+    const left = event.clientX - wrap.left + 14;
+    tip.style.left = Math.max(8, Math.min(left, wrap.width - tip.offsetWidth - 8)) + "px";
+    tip.style.top = Math.max(8, event.clientY - wrap.top - tip.offsetHeight - 12) + "px";
+  }
+  function endPointer() {
+    state.hover = null;
+    byId("tip").hidden = true;
+    renderCharts();
+  }
+  for (const id of ["price-chart", "index-chart"]) {
+    byId(id).addEventListener("pointermove", onPointer);
+    byId(id).addEventListener("pointerdown", onPointer);
+    byId(id).addEventListener("pointerleave", endPointer);
+  }
+
+  // ---- controls
+  function stop() {
+    window.clearInterval(state.timer);
+    state.timer = 0;
+    byId("replay").textContent = "Replay";
+  }
+  function play() {
+    stop();
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const stride = calm ? SIM.STEPS_PER_EPOCH : 2;
+    state.cursor = 0;
+    byId("replay").textContent = "Pause";
+    renderAll();
+    state.timer = window.setInterval(
+      () => {
+        state.cursor = Math.min(state.cursor + stride, state.result.steps);
+        renderAll();
+        if (state.cursor >= state.result.steps) stop();
+      },
+      calm ? 700 : 55,
+    );
+  }
+  byId("replay").addEventListener("click", () => (state.timer ? stop() : play()));
+  byId("reseed").addEventListener("click", () => {
+    stop();
+    state.seed = state.seed >= 40 ? 1 : state.seed + 1;
+    state.cursor = EPOCHS * SIM.STEPS_PER_EPOCH;
+    compute();
+  });
+  byId("scrub").addEventListener("input", (event) => {
+    stop();
+    state.cursor = Number(event.target.value);
+    renderAll();
+  });
+  byId("controls").addEventListener("input", () => {
+    stop();
+    state.cursor = EPOCHS * SIM.STEPS_PER_EPOCH;
+    compute();
+  });
+  byId("controls").addEventListener("submit", (event) => event.preventDefault());
+  byId("picker").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-pick]");
+    if (!button) return;
+    state.selected = button.dataset.pick;
+    renderPicker();
+    renderCharts();
+  });
+  if (typeof ResizeObserver !== "undefined") {
+    let lastWidth = 0;
+    new ResizeObserver(() => {
+      const width = byId("index-chart").clientWidth;
+      if (width === lastWidth) return;
+      lastWidth = width;
+      if (state.result) renderCharts();
+    }).observe(byId("charts"));
+  }
+
+  compute();
+})();
+</script>
