@@ -9,39 +9,6 @@ strategy's charter before it runs.
 
 Built for the Uniswap Hook Incubator, cohort 11 (Active Management and Curation).
 
-## Status
-
-Work in progress. What exists and is tested today:
-
-| Piece | State |
-| --- | --- |
-| `CharterHook`: pool registry, vault-only liquidity, policy-driven swap fee and halts | Done |
-| `CharterVault`: strategies, in-kind `seed` / `deposit` / `withdraw`, `previewDeposit`, capacity check | Done |
-| No-swap rebalance primitive (remove all, re-place by budget) | Done |
-| `StaticPolicy`, `ReplayOracle`, `CharterShares` | Done |
-| Signed directives and charter checks (`execute`), `cancel`, the curator's `freeze` | Done |
-| Per-pool limit on executor bounties | Done |
-| Epoch record (`checkpoint`, `poke`), performance fee, capacity tiers, drawdown limit | Done |
-| `CharterProtocolFee`: the protocol's cut of performance fees, set by an owner | Done |
-| Fee wait: a pool can make a gain outlast a number of closes before its performance fee is paid | Done |
-| Testnet deployment script, dry-run against Unichain Sepolia | Done; not yet deployed |
-| Rest of safe mode (`applySafeLayout`, reopening) | Planned |
-| Charter timelock, migration | Planned |
-| `MarketHoursPolicy` | Planned |
-
-Not audited. Do not use with real funds.
-
-A review on 3 December found four faults. Two are fixed outright (who makes a strategy's
-first deposit and how small it may be; how an emptied strategy is scored). The third was
-that the performance fee, minted at the close, was charged to shares that joined after the
-gain. The fee is now set aside in escrow whenever a gain is measured, and a deposit begins
-with such a mark, so a later share pays nothing for an earlier gain. **A limit remains:**
-the escrow is one pool, and when a measured run-up is given back after shares joined
-partway up, it keeps up to a quarter of the fee on that run and every holder pays it. The
-fourth, a holder stepping out before a close to pay no fee, is bounded and not closed: one
-who leaves after a mark leaves the fee behind, one who leaves before any mark does not.
-See [`docs/HANDOFF.md`](docs/HANDOFF.md), section 5.
-
 ## Layout
 
 ```
@@ -232,16 +199,6 @@ fee set aside from its first close, so a little lower than those figures.
   gain on that pool earns its performance fee only once it has outlasted the wait, and only
   on the part that stayed. A gain given back inside the wait is never paid for.
 
-## Design documents
 
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): the design specification.
-- [`docs/HANDOFF.md`](docs/HANDOFF.md): current status, next steps, known gaps and open
-  questions.
-- [`CLAUDE.md`](CLAUDE.md): project context loaded by AI coding sessions.
-
-The whitepaper is kept as a living document outside this repository; export it to
-`docs/WHITEPAPER.md` before submission.
-
-## Licence
 
 MIT
