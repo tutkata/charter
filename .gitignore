@@ -1,0 +1,7 @@
+out/
+cache/
+broadcast/
+# addresses from a run against a local chain
+deployments/31337.json
+.env
+.DS_Store
