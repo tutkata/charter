@@ -85,13 +85,16 @@ test/
 
 ## Setup
 
-Requires [Foundry](https://book.getfoundry.sh/). Dependencies are not vendored; install
-them at the commits the code was tested against:
+Requires [Foundry](https://book.getfoundry.sh/). Dependencies are not vendored:
+`v4-periphery` is a git submodule, pinned at the commit the code was tested against
+(`c6e4754`). Clone with submodules:
 
 ```sh
-git init                                   # if this is not yet a repository
-forge install Uniswap/v4-periphery@c6e4754dab11bd38c6f08ac51c3c868569e93d64
+git clone --recurse-submodules https://github.com/tutkata/charter.git
+cd charter
 ```
+
+In a clone made without them, run `git submodule update --init --recursive`.
 
 `v4-periphery` brings `v4-core` (at `59d3ecf`), `permit2`, `forge-std`, `solmate` and
 OpenZeppelin as nested submodules, which is where `remappings.txt` points.
