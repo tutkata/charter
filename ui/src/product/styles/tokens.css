@@ -1,0 +1,120 @@
+/*
+ * Charter Finance's colours and type. The names below the brand block are the test console's token
+ * names, pointed at brand values, so the views both pages share are styled by one stylesheet.
+ * Dark is the brand's own ground; a light system theme gets the light sheet.
+ */
+:root {
+  color-scheme: dark;
+
+  --ground: #0f1216;
+  --sheet: #151920;
+  --raise: #1b2029;
+  --rule: #2a313c;
+  --rule-strong: #3d4653;
+  --ink: #eef1f4;
+  --ink-2: #aab2bd;
+  --ink-3: #7c8692;
+  --seal: #f0b54a;
+  --seal-strong: #f6c66c;
+  --on-seal: #191307;
+  --good: #58c98f;
+  --bad: #f07a72;
+
+  --display: "Chakra Petch", "Eurostile", "Segoe UI", sans-serif;
+  --font: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --page: var(--ground);
+  --surface: var(--sheet);
+  --surface-sunken: var(--raise);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--ink-3);
+  --border: var(--rule);
+  --border-strong: var(--rule-strong);
+  --grid: var(--rule);
+
+  --accent: var(--seal);
+  --accent-hover: var(--seal-strong);
+  --accent-ink: var(--on-seal);
+  --accent-wash: rgba(240, 181, 74, 0.16);
+  --focus: var(--seal);
+
+  /* One fixed colour per strategy id. The first four are the brand's strategy colours. */
+  --series-1: #5b8cff;
+  --series-2: #9be7c4;
+  --series-3: #e0559a;
+  --series-4: #f0b54a;
+  --series-5: #9085e9;
+  --series-6: #d95926;
+  --series-7: #0ca30c;
+  --series-8: #e66767;
+  --series-other: var(--ink-3);
+
+  --status-good: var(--good);
+  --status-warning: var(--seal);
+  --status-critical: var(--bad);
+  --good-wash: rgba(88, 201, 143, 0.16);
+  --warning-wash: rgba(240, 181, 74, 0.16);
+  --critical-wash: rgba(240, 122, 114, 0.18);
+  --change-wash: rgba(240, 181, 74, 0.22);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --radius: 6px;
+  --radius-small: 3px;
+
+  --text-xs: 12px;
+  --text-s: 13px;
+  --text-m: 14px;
+  --text-l: 16px;
+  --text-xl: 22px;
+
+  --motion: 320ms ease;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+
+    --ground: #eceff2;
+    --sheet: #ffffff;
+    --raise: #f3f5f7;
+    --rule: #d5dbe2;
+    --rule-strong: #b4bdc8;
+    --ink: #11151a;
+    --ink-2: #47505b;
+    --ink-3: #69727e;
+    --seal: #8a5a00;
+    --seal-strong: #6f4800;
+    --on-seal: #ffffff;
+    --good: #17794d;
+    --bad: #b93a32;
+
+    --accent-wash: rgba(138, 90, 0, 0.14);
+    --series-1: #2f55d4;
+    --series-2: #17a886;
+    --series-3: #9c1458;
+    --series-4: #b98300;
+    --series-5: #6250d6;
+    --series-6: #eb6834;
+    --series-7: #008300;
+    --series-8: #e34948;
+
+    --good-wash: rgba(23, 121, 77, 0.12);
+    --warning-wash: rgba(138, 90, 0, 0.14);
+    --critical-wash: rgba(185, 58, 50, 0.12);
+    --change-wash: rgba(138, 90, 0, 0.16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0ms;
+  }
+}
